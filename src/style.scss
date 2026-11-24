@@ -52,6 +52,28 @@ body {
     margin-bottom: 2rem;
 }
 
+.tabs {
+    margin-bottom: 0;
+    padding-top: 0.75rem;
+}
+
+.tabs a {
+    color: var(--text-color);
+}
+
+.modal-content {
+    width: min(90vw, 48rem);
+}
+
+.modal-content .box {
+    color: var(--text-color);
+}
+
+.notification,
+.box {
+    color: var(--text-color);
+}
+
 .input,
 .button {
     min-height: 2.75rem;
