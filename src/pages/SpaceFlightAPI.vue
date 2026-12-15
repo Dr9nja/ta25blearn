@@ -65,3 +65,54 @@ function applySearch() {
 
 onMounted(getArticles);
 </script>
+
+<template>
+    <h1>Spaceflight News</h1>
+
+    <form class="field has-addons" @submit.prevent="applySearch">
+        <div class="control is-expanded">
+            <input
+                v-model="search"
+                class="input"
+                type="search"
+                placeholder="Search launch and spaceflight news"
+                aria-label="Search articles"
+            >
+        </div>
+        <div class="control">
+            <button class="button is-info" type="submit" :disabled="loading">Search</button>
+        </div>
+    </form>
+
+    <p v-if="loading" role="status">Loading articles…</p>
+    <p v-if="error" class="notification is-danger" role="alert">{{ error }}</p>
+    <p v-if="!loading && !error && articles.length === 0" class="notification is-warning">
+        No articles matched this search.
+    </p>
+
+    <div v-if="articles.length" class="columns is-multiline">
+        <div v-for="article in articles" :key="article.id" class="column is-one-third">
+            <SpaceFlightArticleCard :article="article" />
+        </div>
+    </div>
+
+    <nav v-if="articles.length" class="is-flex is-justify-content-space-between mt-5" aria-label="Article pagination">
+        <button
+            class="button is-primary"
+            type="button"
+            :disabled="loading || !previousUrl"
+            @click="prev"
+        >
+            Previous
+        </button>
+        <span>Page {{ currentPage }} of {{ totalPages }}</span>
+        <button
+            class="button is-primary"
+            type="button"
+            :disabled="loading || !nextUrl"
+            @click="next"
+        >
+            Next
+        </button>
+    </nav>
+</template>
