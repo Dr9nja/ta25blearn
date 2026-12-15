@@ -74,3 +74,26 @@ onMounted(() => {
     getCharacters(apiUrl);
 });
 </script>
+
+<template>
+    <h1>Rick and Morty characters</h1>
+
+    <p v-if="loading" role="status">Loading characters…</p>
+    <p v-if="error" class="notification is-danger" role="alert">{{ error }}</p>
+
+    <div v-if="characters.length" class="columns is-multiline">
+        <div v-for="character in characters" :key="character.id" class="column is-3">
+            <CharacterCard :character="character" />
+        </div>
+    </div>
+
+    <Pagination
+        v-if="info.pages"
+        :pages="info.pages"
+        :current="currentPage"
+        :disabled="loading || !canMakeRequest"
+        @prev="prev"
+        @next="next"
+        @page="goToPage"
+    />
+</template>
