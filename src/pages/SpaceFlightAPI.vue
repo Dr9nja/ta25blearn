@@ -16,4 +16,52 @@ const offset = ref(0);
 
 const totalPages = computed(() => Math.max(1, Math.ceil(count.value / limit)));
 const currentPage = computed(() => Math.floor(offset.value / limit) + 1);
+
+async function getArticles() {
+    loading.value = true;
+    error.value = '';
+
+    try {
+        const params = { limit, offset: offset.value };
+        if (search.value.trim()) params.search = search.value.trim();
+
+        const response = await axios.get(apiUrl, { params });
+        articles.value = response.data.results;
+        count.value = response.data.count;
+        nextUrl.value = response.data.next;
+        previousUrl.value = response.data.previous;
+    } catch (requestError) {
+        articles.value = [];
+        if (axios.isAxiosError(requestError)) {
+            if (requestError.response) {
+                error.value = `The API returned status ${requestError.response.status}: ${requestError.response.statusText || 'Request failed'}.`;
+            } else {
+                error.value = 'The browser could not connect to the API. Check CORS or your network.';
+            }
+        } else {
+            error.value = 'An unexpected error occurred while loading articles.';
+        }
+    } finally {
+        loading.value = false;
+    }
+}
+
+function next() {
+    if (!nextUrl.value) return;
+    offset.value += limit;
+    getArticles();
+}
+
+function prev() {
+    if (!previousUrl.value) return;
+    offset.value = Math.max(0, offset.value - limit);
+    getArticles();
+}
+
+function applySearch() {
+    offset.value = 0;
+    getArticles();
+}
+
+onMounted(getArticles);
 </script>
