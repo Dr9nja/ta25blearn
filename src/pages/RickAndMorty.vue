@@ -12,4 +12,65 @@ const loading = ref(true);
 const error = ref('');
 const canMakeRequest = ref(true);
 const pageCache = new Map();
+
+async function getCharacters(url, page = 1) {
+    if (!canMakeRequest.value) return;
+
+    if (pageCache.has(page)) {
+        const cached = pageCache.get(page);
+        characters.value = cached.results;
+        info.value = cached.info;
+        currentPage.value = page;
+        error.value = '';
+        loading.value = false;
+        return;
+    }
+
+    loading.value = true;
+    error.value = '';
+    canMakeRequest.value = false;
+
+    try {
+        const response = await axios.get(url);
+        characters.value = response.data.results;
+        info.value = response.data.info;
+        currentPage.value = page;
+        pageCache.set(page, response.data);
+
+        window.setTimeout(() => {
+            canMakeRequest.value = true;
+        }, 10_000);
+    } catch (requestError) {
+        canMakeRequest.value = true;
+        if (axios.isAxiosError(requestError)) {
+            if (requestError.response) {
+                error.value = `The API returned status ${requestError.response.status}.`;
+            } else {
+                error.value = 'The browser could not connect to the API. Check CORS or your network.';
+            }
+        } else {
+            error.value = 'An unexpected error occurred while loading characters.';
+        }
+    } finally {
+        loading.value = false;
+    }
+}
+
+function next() {
+    if (info.value.next) getCharacters(info.value.next, currentPage.value + 1);
+}
+
+function prev() {
+    if (info.value.prev) getCharacters(info.value.prev, currentPage.value - 1);
+}
+
+function goToPage(page) {
+    if (page >= 1 && page <= info.value.pages) {
+        getCharacters(`${apiUrl}?page=${page}`, page);
+    }
+}
+
+onMounted(() => {
+    getCharacters(apiUrl);
+});
 </script>
