@@ -13,3 +13,25 @@ function formatDate(date) {
     }).format(new Date(date));
 }
 </script>
+
+<template>
+    <article class="card">
+        <div class="card-image">
+            <figure class="image is-16by9">
+                <img v-if="article.image_url" :src="article.image_url" :alt="article.title">
+            </figure>
+        </div>
+        <div class="card-content">
+            <p class="title is-5">
+                <a :href="article.url" target="_blank" rel="noopener noreferrer">
+                    {{ article.title }}
+                </a>
+            </p>
+            <p class="subtitle is-6">{{ article.news_site }}</p>
+            <p>{{ article.summary }}</p>
+            <time class="is-size-7" :datetime="article.published_at">
+                {{ formatDate(article.published_at) }}
+            </time>
+        </div>
+    </article>
+</template>
