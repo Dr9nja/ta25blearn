@@ -82,7 +82,11 @@ onMounted(() => {
     <p v-if="error" class="notification is-danger" role="alert">{{ error }}</p>
 
     <div v-if="characters.length" class="columns is-multiline">
-        <div v-for="character in characters" :key="character.id" class="column is-3">
+        <div
+            v-for="character in characters"
+            :key="character.id"
+            class="column is-one-quarter-desktop is-one-third-tablet is-full-mobile"
+        >
             <CharacterCard :character="character" />
         </div>
     </div>
