@@ -49,3 +49,9 @@ defineProps({
         </div>
     </article>
 </template>
+
+<style scoped>
+.card {
+    height: 100%;
+}
+</style>
