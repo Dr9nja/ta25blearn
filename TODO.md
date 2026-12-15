@@ -9,7 +9,7 @@
 - [x] Pass article data through props with `defineProps`
 - [x] Add human-readable loading and error states
 - [x] Load data in `onMounted` with `try`/`catch`
-- [ ] Document the completed homework with several commits
+- [x] Document the completed homework with several commits
 
 ## Grading, or what to test before hand in
 
@@ -19,4 +19,4 @@
 - [x] Item layout is separated into a component using props
 - [x] Search and pagination are user actions
 - [x] Loading and error states are shown
-- [ ] Documented in the Git commit history
+- [x] Documented in the Git commit history
