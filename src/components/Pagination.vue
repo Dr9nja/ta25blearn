@@ -39,3 +39,44 @@ const links = computed(() => {
     return result;
 });
 </script>
+
+<template>
+    <nav class="pagination is-centered" role="navigation" aria-label="Pagination">
+        <button
+            class="pagination-previous"
+            type="button"
+            :class="{ 'is-loading': disabled }"
+            :disabled="disabled || current <= 1"
+            @click="$emit('prev')"
+        >
+            Previous
+        </button>
+        <button
+            class="pagination-next"
+            type="button"
+            :class="{ 'is-loading': disabled }"
+            :disabled="disabled || current >= pages"
+            @click="$emit('next')"
+        >
+            Next page
+        </button>
+
+        <ul v-if="links.length" class="pagination-list">
+            <li v-for="(link, index) in links" :key="`${link}-${index}`">
+                <span v-if="link === '...'" class="pagination-ellipsis">&hellip;</span>
+                <button
+                    v-else
+                    type="button"
+                    class="pagination-link"
+                    :class="{ 'is-current': link === current }"
+                    :disabled="disabled"
+                    :aria-label="`Go to page ${link}`"
+                    :aria-current="link === current ? 'page' : undefined"
+                    @click="$emit('page', link)"
+                >
+                    {{ link }}
+                </button>
+            </li>
+        </ul>
+    </nav>
+</template>
