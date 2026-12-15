@@ -35,3 +35,13 @@ function formatDate(date) {
         </div>
     </article>
 </template>
+
+<style scoped>
+.card {
+    height: 100%;
+}
+
+img {
+    object-fit: cover;
+}
+</style>
