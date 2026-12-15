@@ -53,5 +53,27 @@ defineProps({
 <style scoped>
 .card {
     height: 100%;
+    min-width: 0;
+}
+
+.card-image {
+    overflow: hidden;
+}
+
+.card-content {
+    padding: 1rem;
+}
+
+.table {
+    table-layout: fixed;
+}
+
+.table th,
+.table td {
+    overflow-wrap: anywhere;
+}
+
+.table th {
+    width: 38%;
 }
 </style>
